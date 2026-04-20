@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snipr — Text Expander for Mac</title>
+  <meta name="description" content="Type a short trigger, get back a full sentence, paragraph, or richly formatted block. Snipr is the text expander built for Mac power users." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#6366f1">
+      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+    </svg>
+    Snipr
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#types">Snippet Types</a></li>
+    <li><a href="#variables">Variables</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="#download" class="nav-cta">Coming Soon</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    macOS Text Expander
+  </div>
+  <h1>Type less.<br><em>Say more.</em></h1>
+  <p>Type a short trigger and instantly expand it into anything — emails, code, signatures, rich text, or scripts. Snipr runs quietly in your menu bar and works everywhere on your Mac.</p>
+  <div class="hero-actions">
+    <a href="#download" class="btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Coming Soon
+    </a>
+    <a href="docs.html" class="btn-ghost">
+      Read the Docs →
+    </a>
+  </div>
+
+  <!-- demo window -->
+  <div class="demo-window">
+    <div class="demo-titlebar">
+      <div class="dot dot-red"></div>
+      <div class="dot dot-yellow"></div>
+      <div class="dot dot-green"></div>
+      <span style="font-size:12px;color:var(--text-tertiary);margin-left:8px">Any app on your Mac</span>
+    </div>
+    <div class="demo-body">
+      <div class="demo-line" style="margin-bottom:14px">
+        <span class="demo-label">type</span>
+        <span class="demo-before">Thanks for reaching out. </span><span class="demo-trigger">;reply</span><span class="demo-cursor"></span>
+      </div>
+      <div class="demo-line" style="margin-bottom:14px">
+        <span class="demo-label" style="color:#86efac">→</span>
+        <span class="demo-expanded">Thanks for reaching out. I'll get back to you within one business day. In the meantime, feel free to check our help center at help.example.com.</span>
+      </div>
+      <div style="border-top:1px solid var(--border);margin:14px 0"></div>
+      <div class="demo-line" style="margin-bottom:14px">
+        <span class="demo-label">type</span>
+        <span class="demo-before">Meeting notes — </span><span class="demo-trigger">;today</span>
+      </div>
+      <div class="demo-line">
+        <span class="demo-label" style="color:#86efac">→</span>
+        <span class="demo-expanded">Meeting notes — Monday, April 20, 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="platform-badge" style="margin-top:24px">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+    macOS 13 Ventura or later · Coming Soon
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="section" style="padding-top:0;padding-bottom:0">
+  <div class="container">
+    <div class="stat-bar">
+      <div class="stat-item">
+        <div class="stat-num"><span>∞</span></div>
+        <div class="stat-desc">Snippets supported</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-desc">Snippet types</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">30<span>+</span></div>
+        <div class="stat-desc">Built-in variables</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">0<span>ms</span></div>
+        <div class="stat-desc">Delay on trigger</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-desc">Works in every app</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section" id="how">
+  <div class="container">
+    <span class="section-label">How it works</span>
+    <h2 class="section-title">Three keystrokes.<br>Instant expansion.</h2>
+    <p class="section-sub">Snipr watches your keystrokes in the background and fires the moment it sees your trigger. No clicking, no menus.</p>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Create a snippet</h3>
+        <p>Give it a short trigger like <code>;sig</code> and write whatever content you want expanded — plain text, rich HTML, a template with fill-in fields, or a shell script.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Type your trigger</h3>
+        <p>In any app on your Mac — mail client, browser, Slack, Xcode, anything — just type your trigger prefix followed by the shortcut. Snipr sees it instantly.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Watch it expand</h3>
+        <p>The trigger is deleted and your full content is pasted in its place. Variables like <code>{{date}}</code> are resolved live. Hit <kbd style="background:var(--bg-card2);border:1px solid var(--border);padding:1px 6px;border-radius:4px;font-size:11px">⌘Z</kbd> within 30 seconds to undo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SNIPPET TYPES ── -->
+<section class="section section-alt" id="types">
+  <div class="container">
+    <span class="section-label">Snippet Types</span>
+    <h2 class="section-title">Four types.<br>One tool.</h2>
+    <p class="section-sub">Pick the right type for the job — from simple text to interactive fill-in forms and live shell scripts.</p>
+
+    <div class="type-grid">
+      <div class="type-card">
+        <div class="type-pill">Plain</div>
+        <h3>Plain Text</h3>
+        <p>Fast, universal text with full variable support. Expands without any formatting — perfect for emails, code, URLs, and anything that needs to stay clean.</p>
+      </div>
+      <div class="type-card">
+        <div class="type-pill">Rich</div>
+        <h3>Rich Text</h3>
+        <p>Full HTML formatting with bold, italic, lists, and colours. Pastes with formatting preserved in apps like Mail, Word, Notion, and any web field.</p>
+      </div>
+      <div class="type-card">
+        <div class="type-pill">Prefill</div>
+        <h3>Prefill Forms</h3>
+        <p>Add <code>{{name}}</code> fields to your content. A floating panel pops up before expansion so you fill in the blanks first. Values are remembered for next time.</p>
+      </div>
+      <div class="type-card">
+        <div class="type-pill">Script</div>
+        <h3>Script Output</h3>
+        <p>Run a Shell or AppleScript snippet and paste whatever it prints. Pull live data — git branch names, clipboard transforms, API calls, anything your terminal can do.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="section" id="features">
+  <div class="container">
+    <span class="section-label">Features</span>
+    <h2 class="section-title">Everything a power user needs.</h2>
+    <p class="section-sub">Snipr is packed with features built around how professionals actually work.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📅</div>
+        <h3>Dynamic Date & Time</h3>
+        <p>30+ built-in tokens like <code>{{date}}</code>, <code>{{time:24}}</code>, and <code>{{date+7d}}</code> for date math. Always current, always formatted correctly for your locale.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔀</div>
+        <h3>Pick Menus</h3>
+        <p>Use <code>{{pick:Option A|Option B|Option C}}</code> to show a choice menu before pasting. Perfect for snippets that vary by context or recipient.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📋</div>
+        <h3>Clipboard Integration</h3>
+        <p>Reference <code>{{clipboard}}</code> anywhere in your snippet to inline whatever's on your clipboard at the moment of expansion.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Cursor Placement</h3>
+        <p>Drop <code>{{cursor}}</code> anywhere in your content to position the caret there after pasting. No mouse required.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔗</div>
+        <h3>Nested Snippets</h3>
+        <p>Embed one snippet inside another with <code>{{snippet:shortcut}}</code>. Build modular, composable templates that update everywhere when you edit one.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🖥️</div>
+        <h3>Inline Scripts</h3>
+        <p>Use <code>{{script:command}}</code> tokens inside any snippet to inline shell output — transform text, generate UUIDs, call APIs — right in the middle of your content.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎛️</div>
+        <h3>App-Specific Overrides</h3>
+        <p>The same trigger can expand to different content depending on which app is focused. One snippet, infinite contexts.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔤</div>
+        <h3>Case Matching</h3>
+        <p>Enable case matching to mirror your capitalisation automatically. Type <code>;REPLY</code> or <code>;Reply</code> and the expansion adapts to match.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧪</div>
+        <h3>Regex Triggers</h3>
+        <p>Use a regular expression as your trigger and access capture groups with <code>{{match:1}}</code>. Powerful for structured input patterns.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📁</div>
+        <h3>Groups & Collections</h3>
+        <p>Organise snippets into colour-coded groups. Filter, sort, and search within a collection. Import and export groups as bundles.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Expansion Analytics</h3>
+        <p>Track how many times each snippet has fired, total characters saved, and last used date. See what's actually saving you time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">↩️</div>
+        <h3>Instant Undo</h3>
+        <p>Hit <kbd style="background:var(--bg-card2);border:1px solid var(--border);padding:1px 6px;border-radius:4px;font-size:11px">⌘Z</kbd> within 30 seconds of any expansion to revert it completely — trigger restored, expanded text removed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VARIABLES PREVIEW ── -->
+<section class="section section-alt" id="variables">
+  <div class="container">
+    <span class="section-label">Variables</span>
+    <h2 class="section-title">Every value, always live.</h2>
+    <p class="section-sub">Wrap any token in <code>{{double braces}}</code> and Snipr resolves it at the moment of expansion — never stale, never hardcoded.</p>
+
+    <div class="var-table-wrap">
+      <table class="var-table">
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Example Output</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>{{date}}</code></td><td class="example-out">April 20, 2026</td><td style="color:var(--text-tertiary);font-size:13px">Long date, locale-aware</td></tr>
+          <tr><td><code>{{date:short}}</code></td><td class="example-out">4/20/2026</td><td style="color:var(--text-tertiary);font-size:13px">Short date</td></tr>
+          <tr><td><code>{{date:iso}}</code></td><td class="example-out">2026-04-20</td><td style="color:var(--text-tertiary);font-size:13px">ISO 8601</td></tr>
+          <tr><td><code>{{datetime}}</code></td><td class="example-out">April 20, 2026 at 2:30 PM</td><td style="color:var(--text-tertiary);font-size:13px">Full date + time</td></tr>
+          <tr><td><code>{{date+7d}}</code></td><td class="example-out">April 27, 2026</td><td style="color:var(--text-tertiary);font-size:13px">Date math: +/- days, weeks, months, years</td></tr>
+          <tr><td><code>{{time}}</code></td><td class="example-out">2:30 PM</td><td style="color:var(--text-tertiary);font-size:13px">12-hour clock</td></tr>
+          <tr><td><code>{{time:24}}</code></td><td class="example-out">14:30</td><td style="color:var(--text-tertiary);font-size:13px">24-hour clock</td></tr>
+          <tr><td><code>{{greeting}}</code></td><td class="example-out">Good morning</td><td style="color:var(--text-tertiary);font-size:13px">Changes by time of day</td></tr>
+          <tr><td><code>{{dayofweek}}</code></td><td class="example-out">Monday</td><td style="color:var(--text-tertiary);font-size:13px">Full day name</td></tr>
+          <tr><td><code>{{month}}</code></td><td class="example-out">April</td><td style="color:var(--text-tertiary);font-size:13px">Full month name</td></tr>
+          <tr><td><code>{{year}}</code></td><td class="example-out">2026</td><td style="color:var(--text-tertiary);font-size:13px">Four-digit year</td></tr>
+          <tr><td><code>{{clipboard}}</code></td><td class="example-out"><em style="color:var(--text-tertiary)">whatever you copied</em></td><td style="color:var(--text-tertiary);font-size:13px">Clipboard at expansion time</td></tr>
+          <tr><td><code>{{cursor}}</code></td><td class="example-out"><em style="color:var(--text-tertiary)">|</em></td><td style="color:var(--text-tertiary);font-size:13px">Final cursor position</td></tr>
+          <tr><td><code>{{snippet:shortcut}}</code></td><td class="example-out"><em style="color:var(--text-tertiary)">another snippet's content</em></td><td style="color:var(--text-tertiary);font-size:13px">Embed nested snippet</td></tr>
+          <tr><td><code>{{script:command}}</code></td><td class="example-out"><em style="color:var(--text-tertiary)">command stdout</em></td><td style="color:var(--text-tertiary);font-size:13px">Inline shell output</td></tr>
+          <tr><td><code>{{pick:A|B|C}}</code></td><td class="example-out"><em style="color:var(--text-tertiary)">user choice</em></td><td style="color:var(--text-tertiary);font-size:13px">Choice menu at expansion</td></tr>
+          <tr><td><code>{{fieldName}}</code></td><td class="example-out"><em style="color:var(--text-tertiary)">user input</em></td><td style="color:var(--text-tertiary);font-size:13px">Prefill text field (Prefill type)</td></tr>
+          <tr><td><code>{{fieldName:default}}</code></td><td class="example-out"><em style="color:var(--text-tertiary)">default or user input</em></td><td style="color:var(--text-tertiary);font-size:13px">Prefill with default value</td></tr>
+          <tr><td><code>{{match:1}}</code></td><td class="example-out"><em style="color:var(--text-tertiary)">regex capture group 1</em></td><td style="color:var(--text-tertiary);font-size:13px">Used with regex triggers</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="text-align:center;margin-top:28px">
+      <a href="docs.html#variables" class="btn-ghost">Full variable reference →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── DOWNLOAD ── -->
+<section class="section" id="download">
+  <div class="container" style="text-align:center">
+    <span class="section-label">Download</span>
+    <h2 class="section-title">Ready to stop retyping things?</h2>
+    <p class="section-sub" style="margin:0 auto 36px">Snipr requires no account and stores everything locally on your Mac. Your snippets never leave your machine. Coming soon to the Mac App Store.</p>
+    <div class="hero-actions">
+      <a href="#" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Coming Soon
+      </a>
+      <a href="docs.html" class="btn-ghost">Read the Docs</a>
+    </div>
+    <p class="platform-badge" style="margin-top:8px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Requires macOS 13 Ventura or later
+    </p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <a href="index.html" class="footer-logo">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#6366f1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    Snipr
+  </a>
+  <p>© 2026 Snipr. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#download">Download</a></li>
+  </ul>
+</footer>
+
+</body>
+</html>

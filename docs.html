@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snipr Docs — Text Expander for Mac</title>
+  <meta name="description" content="Complete documentation for Snipr: snippet types, variables, date math, regex triggers, scripts, prefill forms, and settings." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#6366f1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    Snipr
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#features">Features</a></li>
+    <li><a href="docs.html" class="active">Docs</a></li>
+    <li><a href="index.html#download" class="nav-cta">Coming Soon</a></li>
+  </ul>
+</nav>
+
+<!-- ── DOCS LAYOUT ── -->
+<div class="docs-layout">
+
+  <!-- Sidebar -->
+  <aside class="docs-sidebar">
+    <div class="sidebar-section">Getting Started</div>
+    <a href="#overview" class="active">Overview</a>
+    <a href="#permissions">Permissions</a>
+    <a href="#trigger-prefix">Trigger Prefix</a>
+    <a href="#creating">Creating Snippets</a>
+
+    <div class="sidebar-section">Snippet Types</div>
+    <a href="#plain">Plain Text</a>
+    <a href="#rich">Rich Text</a>
+    <a href="#prefill">Prefill</a>
+    <a href="#script">Script</a>
+
+    <div class="sidebar-section">Variables</div>
+    <a href="#variables">All Variables</a>
+    <a href="#date-time">Date & Time</a>
+    <a href="#date-math">Date Math</a>
+    <a href="#system-vars">System Variables</a>
+    <a href="#dynamic-tokens">Dynamic Tokens</a>
+
+    <div class="sidebar-section">Advanced</div>
+    <a href="#regex">Regex Triggers</a>
+    <a href="#case-match">Case Matching</a>
+    <a href="#app-rules">App Overrides</a>
+    <a href="#nested">Nested Snippets</a>
+    <a href="#undo">Undo Expansion</a>
+
+    <div class="sidebar-section">Organisation</div>
+    <a href="#groups">Groups</a>
+    <a href="#import-export">Import & Export</a>
+
+    <div class="sidebar-section">Settings</div>
+    <a href="#excluded-apps">Excluded Apps</a>
+    <a href="#global-shortcut">Global Shortcut</a>
+    <a href="#appearance">Appearance</a>
+    <a href="#stats">Statistics</a>
+  </aside>
+
+  <!-- Main content -->
+  <main class="docs-content">
+
+    <!-- ── OVERVIEW ── -->
+    <h1 id="overview">Snipr Documentation</h1>
+    <p class="lead">Snipr is a macOS text expander that lives in your menu bar. Type a short trigger anywhere on your Mac and it instantly replaces it with your full content — text, rich formatting, dynamic variables, fill-in forms, or script output.</p>
+
+    <h2 id="permissions">Permissions</h2>
+    <p>Snipr needs two macOS permissions to function:</p>
+    <ul>
+      <li><strong>Accessibility</strong> — required to delete the trigger text and paste the expansion. Grant in <strong>System Settings → Privacy & Security → Accessibility</strong>.</li>
+      <li><strong>Input Monitoring</strong> — required to watch keystrokes. Grant in <strong>System Settings → Privacy & Security → Input Monitoring</strong>.</li>
+    </ul>
+    <div class="callout">
+      <span class="callout-icon">💡</span>
+      <span>If expansion stops working, open Snipr and look for the orange accessibility banner at the top. Clicking <strong>Grant Access</strong> opens the correct Settings pane directly.</span>
+    </div>
+
+    <h2 id="trigger-prefix">Trigger Prefix</h2>
+    <p>Every snippet shortcut is automatically prefixed with a delimiter to prevent accidental triggers. The default is <code>;</code>. A snippet with shortcut <code>reply</code> fires when you type <code>;reply</code>.</p>
+    <p>You can change the prefix in <strong>Settings → General → Trigger Prefix</strong>. Common choices are <code>;</code>, <code>:</code>, <code>\\</code>, or leaving it empty to trigger on raw shortcuts.</p>
+
+    <h2 id="creating">Creating a Snippet</h2>
+    <ol>
+      <li>Open Snipr and click <strong>+ New Snippet</strong> (or press <kbd>⌘N</kbd>).</li>
+      <li>Enter a <strong>Shortcut</strong> — the characters you'll type to trigger expansion.</li>
+      <li>Choose a <strong>Type</strong>: Plain, Rich, Prefill, or Script.</li>
+      <li>Write your <strong>Content</strong>. Use <code>{{variable}}</code> tokens anywhere.</li>
+      <li>Changes save automatically. Switch to another snippet or close the window safely.</li>
+    </ol>
+
+    <!-- ── SNIPPET TYPES ── -->
+    <h2 id="plain">Plain Text</h2>
+    <p>The default type. Content is pasted as plain text with all <code>{{variable}}</code> tokens resolved. Works in every app — terminals, code editors, browsers, chat apps, everything.</p>
+    <pre><code>Hi {{name}},
+
+Thanks for your message on {{date}}. I'll follow up by {{date+2d}}.
+
+Best,
+{{clipboard}}</code></pre>
+
+    <h2 id="rich">Rich Text</h2>
+    <p>Content is written in Snipr's built-in rich text editor and pasted with formatting preserved in apps that accept HTML (Mail, Word, Notion, web forms, etc.). Bold, italic, lists, headings, and colours are all supported.</p>
+    <div class="callout">
+      <span class="callout-icon">⚠️</span>
+      <span>In plain-text-only apps (Terminal, most code editors), Rich snippets fall back to stripped plain text automatically.</span>
+    </div>
+    <p>All <code>{{variable}}</code> tokens work in Rich snippets. Use the variable picker (the <code>{}</code> button in the toolbar) to insert tokens without typos.</p>
+
+    <h2 id="prefill">Prefill</h2>
+    <p>Any <code>{{token}}</code> in your content that isn't a built-in variable becomes a fill-in field. When the snippet triggers, a floating panel appears above your cursor so you can fill in each field before the expansion is pasted.</p>
+    <pre><code>Hi {{First Name}},
+
+Following up on your inquiry about {{Product:Product name}}.
+
+{{notes}}</code></pre>
+    <p>The text after <code>:</code> is the default value — shown pre-filled in the form.</p>
+    <p><strong>Field memory</strong> — Snipr remembers the last value you entered for each field name across sessions. The next time the same field appears, it's pre-populated with your previous answer.</p>
+
+    <h3>Combining Prefill + Pick</h3>
+    <p>You can mix <code>{{fieldName}}</code> text fields with <code>{{pick:…}}</code> choice menus in the same Prefill snippet. Both appear in the same panel.</p>
+
+    <h2 id="script">Script</h2>
+    <p>The entire content is executed as a script and whatever it prints to stdout is pasted. The script has a 10-second timeout — if it doesn't complete in time, nothing is pasted and you receive a notification.</p>
+    <p>Choose the language in the snippet editor:</p>
+    <ul>
+      <li><strong>Shell</strong> — runs via <code>/bin/sh</code>. Full access to your <code>$PATH</code>.</li>
+      <li><strong>AppleScript</strong> — runs via <code>osascript</code>. Useful for getting data from macOS apps.</li>
+    </ul>
+    <pre><code># Shell: insert current git branch
+git -C "$(pwd)" rev-parse --abbrev-ref HEAD 2>/dev/null || echo "not-a-repo"</code></pre>
+    <pre><code># Shell: UUID
+uuidgen | tr '[:upper:]' '[:lower:]'</code></pre>
+    <pre><code>-- AppleScript: frontmost Safari URL
+tell application "Safari" to return URL of current tab of window 1</code></pre>
+
+    <!-- ── VARIABLES ── -->
+    <h2 id="variables">All Variables</h2>
+    <p>Variables are resolved at the moment of expansion. Every token is case-sensitive and uses double braces: <code>{{token}}</code>.</p>
+
+    <h3 id="date-time">Date & Time</h3>
+    <div style="overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);margin:16px 0">
+      <table class="var-table">
+        <thead><tr><th>Token</th><th>Example</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>{{date}}</code></td><td class="example-out">April 20, 2026</td><td style="color:var(--text-tertiary);font-size:13px">Long date, locale-aware</td></tr>
+          <tr><td><code>{{date:short}}</code></td><td class="example-out">4/20/2026</td><td style="color:var(--text-tertiary);font-size:13px">Short date format</td></tr>
+          <tr><td><code>{{date:iso}}</code></td><td class="example-out">2026-04-20</td><td style="color:var(--text-tertiary);font-size:13px">ISO 8601 (fixed format)</td></tr>
+          <tr><td><code>{{datetime}}</code></td><td class="example-out">April 20, 2026 at 2:30 PM</td><td style="color:var(--text-tertiary);font-size:13px">Full date and time</td></tr>
+          <tr><td><code>{{greeting}}</code></td><td class="example-out">Good afternoon</td><td style="color:var(--text-tertiary);font-size:13px">Changes morning / afternoon / evening</td></tr>
+          <tr><td><code>{{dayofweek}}</code></td><td class="example-out">Monday</td><td style="color:var(--text-tertiary);font-size:13px">Full weekday name</td></tr>
+          <tr><td><code>{{dayofweek:short}}</code></td><td class="example-out">Mon</td><td style="color:var(--text-tertiary);font-size:13px">Abbreviated weekday</td></tr>
+          <tr><td><code>{{day}}</code></td><td class="example-out">20</td><td style="color:var(--text-tertiary);font-size:13px">Day of month (no padding)</td></tr>
+          <tr><td><code>{{day:pad}}</code></td><td class="example-out">20</td><td style="color:var(--text-tertiary);font-size:13px">Zero-padded day</td></tr>
+          <tr><td><code>{{week}}</code></td><td class="example-out">17</td><td style="color:var(--text-tertiary);font-size:13px">ISO week number</td></tr>
+          <tr><td><code>{{week:pad}}</code></td><td class="example-out">17</td><td style="color:var(--text-tertiary);font-size:13px">Zero-padded week number</td></tr>
+          <tr><td><code>{{month}}</code></td><td class="example-out">April</td><td style="color:var(--text-tertiary);font-size:13px">Full month name</td></tr>
+          <tr><td><code>{{month:short}}</code></td><td class="example-out">Apr</td><td style="color:var(--text-tertiary);font-size:13px">Abbreviated month</td></tr>
+          <tr><td><code>{{month:num}}</code></td><td class="example-out">4</td><td style="color:var(--text-tertiary);font-size:13px">Month number</td></tr>
+          <tr><td><code>{{month:pad}}</code></td><td class="example-out">04</td><td style="color:var(--text-tertiary);font-size:13px">Zero-padded month number</td></tr>
+          <tr><td><code>{{year}}</code></td><td class="example-out">2026</td><td style="color:var(--text-tertiary);font-size:13px">Four-digit year</td></tr>
+          <tr><td><code>{{year:short}}</code></td><td class="example-out">26</td><td style="color:var(--text-tertiary);font-size:13px">Two-digit year</td></tr>
+          <tr><td><code>{{time}}</code></td><td class="example-out">2:30 PM</td><td style="color:var(--text-tertiary);font-size:13px">12-hour, locale-aware</td></tr>
+          <tr><td><code>{{time:24}}</code></td><td class="example-out">14:30</td><td style="color:var(--text-tertiary);font-size:13px">24-hour HH:mm</td></tr>
+          <tr><td><code>{{time:sec}}</code></td><td class="example-out">2:30:45 PM</td><td style="color:var(--text-tertiary);font-size:13px">12-hour with seconds</td></tr>
+          <tr><td><code>{{time:sec24}}</code></td><td class="example-out">14:30:45</td><td style="color:var(--text-tertiary);font-size:13px">24-hour with seconds</td></tr>
+          <tr><td><code>{{hour}}</code></td><td class="example-out">2</td><td style="color:var(--text-tertiary);font-size:13px">Hour, 12-hour clock</td></tr>
+          <tr><td><code>{{hour:24}}</code></td><td class="example-out">14</td><td style="color:var(--text-tertiary);font-size:13px">Hour, 24-hour clock</td></tr>
+          <tr><td><code>{{minute}}</code></td><td class="example-out">30</td><td style="color:var(--text-tertiary);font-size:13px">Current minute</td></tr>
+          <tr><td><code>{{second}}</code></td><td class="example-out">45</td><td style="color:var(--text-tertiary);font-size:13px">Current second</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="date-math">Date Math</h3>
+    <p>Offset dates relative to today using the format <code>{{date±N unit}}</code> or <code>{{date±N unit:format}}</code>:</p>
+    <div style="overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);margin:16px 0">
+      <table class="var-table">
+        <thead><tr><th>Token</th><th>Example</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><code>{{date+1d}}</code></td><td class="example-out">April 21, 2026</td><td style="color:var(--text-tertiary);font-size:13px">Tomorrow (long format)</td></tr>
+          <tr><td><code>{{date-1d}}</code></td><td class="example-out">April 19, 2026</td><td style="color:var(--text-tertiary);font-size:13px">Yesterday</td></tr>
+          <tr><td><code>{{date+7d:iso}}</code></td><td class="example-out">2026-04-27</td><td style="color:var(--text-tertiary);font-size:13px">7 days out in ISO format</td></tr>
+          <tr><td><code>{{date+1w}}</code></td><td class="example-out">April 27, 2026</td><td style="color:var(--text-tertiary);font-size:13px">One week out</td></tr>
+          <tr><td><code>{{date+1m}}</code></td><td class="example-out">May 20, 2026</td><td style="color:var(--text-tertiary);font-size:13px">One month out</td></tr>
+          <tr><td><code>{{date+1y}}</code></td><td class="example-out">April 20, 2027</td><td style="color:var(--text-tertiary);font-size:13px">One year out</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Units: <code>d</code> = days, <code>w</code> = weeks, <code>m</code> = months, <code>y</code> = years. The optional <code>:format</code> suffix accepts <code>short</code>, <code>iso</code>, or any format keyword from the date table above.</p>
+
+    <h3 id="system-vars">System Variables</h3>
+    <div style="overflow-x:auto;border-radius:var(--radius);border:1px solid var(--border);margin:16px 0">
+      <table class="var-table">
+        <thead><tr><th>Token</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>{{clipboard}}</code></td><td style="color:var(--text-secondary);font-size:13.5px">The text on your clipboard at the moment the snippet fires.</td></tr>
+          <tr><td><code>{{cursor}}</code></td><td style="color:var(--text-secondary);font-size:13.5px">Where to place the cursor after pasting. If omitted, cursor lands at end of content.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="dynamic-tokens">Dynamic Tokens</h3>
+
+    <h3><code>{{snippet:shortcut}}</code> — Nested Snippets</h3>
+    <p>Embeds another snippet's content inline. The nested snippet is fully resolved — its own variables and nested snippets are expanded too.</p>
+    <pre><code>{{snippet:greeting}}, {{name}}.
+
+{{snippet:signature}}</code></pre>
+    <p>If the nested snippet is Rich type and the outer snippet is also Rich, the formatting is preserved. If either is Plain, the result is plain text.</p>
+
+    <h3><code>{{script:command}}</code> — Inline Scripts</h3>
+    <p>Runs a shell command and inlines the output. The command is passed to <code>/bin/sh -c</code>. Useful for inserting live data mid-sentence.</p>
+    <pre><code>Current branch: {{script:git rev-parse --abbrev-ref HEAD}}
+
+Timestamp: {{script:date +%s}}</code></pre>
+
+    <h3><code>{{pick:A|B|C}}</code> — Choice Menus</h3>
+    <p>Shows a dropdown before pasting. Options are separated by <code>|</code>. The selected value is substituted in place of the token. Multiple pick tokens in one snippet each appear as a separate row in the prefill panel.</p>
+    <pre><code>Priority: {{pick:Low|Medium|High|Critical}}
+
+Assigned to: {{pick:Alice|Bob|Carol}}</code></pre>
+
+    <!-- ── ADVANCED ── -->
+    <h2 id="regex">Regex Triggers</h2>
+    <p>Enable <strong>Regex</strong> on a snippet to use a regular expression as the trigger instead of a literal shortcut. The regex is matched against the end of your current typing buffer.</p>
+    <pre><code># Trigger: jira(\d+)
+# Typing "jira1234" → fires with match group 1 = "1234"
+
+https://yourorg.atlassian.net/browse/JIRA-{{match:1}}</code></pre>
+    <p>Capture groups are accessed with <code>{{match:1}}</code>, <code>{{match:2}}</code>, etc. The full matched text is <code>{{match:0}}</code>.</p>
+    <div class="callout">
+      <span class="callout-icon">💡</span>
+      <span>Snipr anchors your pattern to the end of the buffer automatically (appends <code>$</code>). You don't need to add it yourself.</span>
+    </div>
+
+    <h2 id="case-match">Case Matching</h2>
+    <p>When <strong>Case Match</strong> is enabled on a snippet, Snipr mirrors the capitalisation of your trigger in the expansion:</p>
+    <ul>
+      <li>All lowercase trigger → all lowercase expansion</li>
+      <li>First letter capitalised → first letter of expansion capitalised</li>
+      <li>ALL CAPS trigger → ALL CAPS expansion</li>
+    </ul>
+    <pre><code># Shortcut: thanks
+# Content:  thank you for getting back to me
+
+;thanks  → thank you for getting back to me
+;Thanks  → Thank you for getting back to me
+;THANKS  → THANK YOU FOR GETTING BACK TO ME</code></pre>
+
+    <h2 id="app-rules">App-Specific Overrides</h2>
+    <p>Add an <strong>App Override</strong> to a snippet to use different content when a specific app is in focus. Click the <code>+</code> icon in the editor's App Overrides section and enter the exact app name (as it appears in the menu bar).</p>
+    <p>When the matched app is frontmost, Snipr uses the override's content and type instead of the default. All other apps use the snippet's default content.</p>
+    <pre><code># Default: "I'll review this shortly."
+# Override for Slack: "👀 on it"</code></pre>
+
+    <h2 id="nested">Nested Snippets</h2>
+    <p>Use <code>{{snippet:shortcut}}</code> to compose snippets from smaller reusable parts. This works in all snippet types. Nesting is resolved recursively — a nested snippet can itself contain nested snippets.</p>
+    <p>Rich content is promoted: if any snippet in the chain is Rich type, the entire expansion is promoted to Rich and formatting is preserved.</p>
+    <div class="callout">
+      <span class="callout-icon">⚠️</span>
+      <span>Circular references (snippet A embeds snippet B which embeds snippet A) are not detected and will cause an infinite loop. Avoid nesting a snippet inside itself.</span>
+    </div>
+
+    <h2 id="undo">Undo Expansion</h2>
+    <p>Press <kbd style="background:var(--bg-card2);border:1px solid var(--border);padding:2px 8px;border-radius:4px;font-size:13px">⌘Z</kbd> within 30 seconds of an expansion to revert it completely. The expanded text is deleted and the original trigger is retyped in its place.</p>
+    <p>The undo window closes the moment you type another character after the expansion. After 30 seconds the window also expires automatically.</p>
+
+    <!-- ── ORGANISATION ── -->
+    <h2 id="groups">Groups</h2>
+    <p>Groups are colour-coded collections that appear in the sidebar. Assign snippets to groups to keep your library organised — by project, client, topic, or workflow.</p>
+    <ul>
+      <li>Click <strong>New Group</strong> in the sidebar to create one.</li>
+      <li>Drag snippets between groups in the list view.</li>
+      <li>Select a group in the sidebar to filter the snippet list to that collection only.</li>
+      <li>Click a group's name to rename it or change its colour.</li>
+    </ul>
+
+    <h2 id="import-export">Import & Export</h2>
+    <p>Snipr can import and export in its own <code>.snipr.json</code> bundle format.</p>
+    <ul>
+      <li><strong>Export all</strong> — File menu → <em>Export All Snippets</em></li>
+      <li><strong>Export a collection</strong> — right-click a group in the sidebar → <em>Export Group</em></li>
+      <li><strong>Export a single snippet</strong> — right-click a snippet in the list → <em>Export Snippet</em></li>
+      <li><strong>Import</strong> — File menu → <em>Import</em>, or drag a <code>.snipr.json</code> file onto the app</li>
+    </ul>
+    <p>Exported bundles include all content, types, variables, app overrides, and group membership. They don't include expansion statistics.</p>
+
+    <!-- ── SETTINGS ── -->
+    <h2 id="excluded-apps">Excluded Apps</h2>
+    <p>Snipr automatically pauses expansion while any app on your exclusion list is focused. Open <strong>Settings → Excluded Apps</strong> and add app names (e.g. <em>Terminal</em>, <em>iTerm2</em>, <em>Nova</em>).</p>
+    <p>Expansion resumes automatically the moment you switch to any non-excluded app.</p>
+
+    <h2 id="global-shortcut">Global Shortcut</h2>
+    <p>Set a global keyboard shortcut to bring Snipr's window to the front from any app. Configure it in <strong>Settings → General → Global Shortcut</strong>. Click the field and press your desired key combination.</p>
+
+    <h2 id="appearance">Appearance</h2>
+    <ul>
+      <li><strong>Theme</strong> — System (follows macOS), Light, or Dark.</li>
+      <li><strong>Accent colour</strong> — Choose from 10 presets or enter a custom hex value. The accent colour is used throughout the interface and in snippet type badges.</li>
+      <li><strong>Show in Dock</strong> — By default Snipr is menu-bar only. Enable this to also show a Dock icon.</li>
+      <li><strong>Launch at Login</strong> — Start Snipr automatically when you log in.</li>
+    </ul>
+
+    <h2 id="stats">Statistics</h2>
+    <p>Click the chart icon in the toolbar to open the Statistics panel. It shows:</p>
+    <ul>
+      <li>Total expansions and characters saved across all snippets</li>
+      <li>Per-snippet expansion count, characters saved, and last used date</li>
+      <li>Snippets with duplicate shortcuts (highlighted for easy resolution)</li>
+    </ul>
+
+  </main>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <a href="index.html" class="footer-logo">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#6366f1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    Snipr
+  </a>
+  <p>© 2026 Snipr. All rights reserved.</p>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="docs.html">Docs</a></li>
+    <li><a href="index.html#download">Download</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Highlight active sidebar link on scroll
+  const links = document.querySelectorAll('.docs-sidebar a[href^="#"]');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const id = entry.target.id;
+        const match = document.querySelector(`.docs-sidebar a[href="#${id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  document.querySelectorAll('.docs-content h2[id], .docs-content h1[id]').forEach(h => observer.observe(h));
+</script>
+
+</body>
+</html>
